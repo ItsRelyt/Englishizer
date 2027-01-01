@@ -193,6 +193,6 @@ word in the middle of a sentence as a proper noun (never flagged).
 ## Ownership / status
 
 This package is the engine core only (`englishizer_core`). The Windows
-overlay, hotkeys and field reading live in `writing_assistant.py` and are a
-separate work stream; they should call `Checker().check(text)` and render the
-returned `Issue` objects.
+desktop shell -- field reading, hotkeys, tray icon and the suggestion card --
+lives in `englishizer_shell/`; it calls `Checker().check(text)` and renders the
+returned `Issue` objects. See the repository README.
