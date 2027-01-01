@@ -1,0 +1,23 @@
+The checker engine is a pure Python package with no runtime dependencies. It
+takes a string and returns a list of issues, each one carrying the offsets of
+the problem, a rule identifier, a category, a message and one or more
+replacement strings. The surface layer decides how to present them.
+
+Every rule is data. A rule file is a JSON document that lists rules; each rule
+has an identifier, a category, a pattern and a message, and the engine
+compiles the patterns once when the checker is created. Rules that need to
+inspect words rather than characters are implemented as small handlers and
+referenced by name from the same data file. Adding coverage means adding a
+rule to a file, not editing the engine.
+
+Re-checking is incremental. The text is split into sentence segments, and the
+result for each segment is cached by its text. When a keystroke changes one
+sentence, only that sentence is analysed again; the other segments are reused
+verbatim. That keeps a keystroke well under the frame budget.
+
+Spelling uses a bundled word list with roughly 370,000 entries, plus an
+optional user dictionary that a person can grow over time. Suggestions are
+ranked by frequency, so a common word is offered before a rare one at the
+same edit distance. Words that start with a
+capital letter in the middle of a sentence are treated as proper nouns and are
+never flagged.

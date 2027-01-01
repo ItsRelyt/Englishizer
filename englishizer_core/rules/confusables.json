@@ -1,0 +1,707 @@
+{
+  "name": "confusables",
+  "description": "Commonly confused word pairs, each guarded by tight context.",
+  "rules": [
+    {
+      "id": "THEIR_IS",
+      "category": "grammar",
+      "severity": "error",
+      "description": "their is/are/was/were should be there.",
+      "pattern": "\\btheir\\s+(?P<v>is|are|was|were)\\b",
+      "flags": "i",
+      "message": "Use \"there\" here; \"their\" is possessive. Try \"{v}\" with \"there\".",
+      "replace": "there {v}",
+      "trigger": [
+        "their"
+      ],
+      "examples": {
+        "positive": [
+          "Their is a problem with the build.",
+          "Their are many options."
+        ],
+        "negative": [
+          "There is a problem with the build.",
+          "Their dog is friendly.",
+          "Their house was sold."
+        ]
+      }
+    },
+    {
+      "id": "THEIR_OWN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "there own / they're own should be their own.",
+      "pattern": "\\b(there|they're)\\s+(own)\\b",
+      "flags": "i",
+      "message": "Use \"their own\".",
+      "replace": "their own",
+      "trigger": [
+        "there",
+        "they're"
+      ],
+      "examples": {
+        "positive": [
+          "They brought there own lunch.",
+          "They're own car is red."
+        ],
+        "negative": [
+          "They brought their own lunch.",
+          "Their own car is red."
+        ]
+      }
+    },
+    {
+      "id": "THEYRE_VERB",
+      "category": "grammar",
+      "severity": "error",
+      "description": "there/their + verb should be they're.",
+      "pattern": "\\b(their|there)\\s+(?P<v>going to|gonna|doing|not|too|always|really|still|just)\\b",
+      "flags": "i",
+      "message": "Use \"they're\" (= they are) here.",
+      "replace": "they're {v}",
+      "trigger": [
+        "their",
+        "there"
+      ],
+      "examples": {
+        "positive": [
+          "There going to be late.",
+          "Their not ready yet."
+        ],
+        "negative": [
+          "They're going to be late.",
+          "There is no way.",
+          "Their house is big.",
+          "They're not ready.",
+          "Their going away upset everyone."
+        ]
+      },
+      "skip_if_followed_by": [
+        "being",
+        "going",
+        "doing",
+        "coming",
+        "having",
+        "wanting",
+        "liking",
+        "saying",
+        "making"
+      ]
+    },
+    {
+      "id": "THEYRE_NOUN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "they're + noun should be their.",
+      "pattern": "\\bthey're\\s+(?P<n>own|house|car|dog|cat|book|money|phone|name|job|team|mother|father|sister|brother|school|company|business|address|number|email)\\b",
+      "flags": "i",
+      "message": "Use \"their\" (= belonging to them) here.",
+      "replace": "their {n}",
+      "trigger": [
+        "they're"
+      ],
+      "examples": {
+        "positive": [
+          "They're house is on the corner.",
+          "They're car broke down."
+        ],
+        "negative": [
+          "Their house is on the corner.",
+          "They're at home.",
+          "They're friends with everyone."
+        ]
+      }
+    },
+    {
+      "id": "YOUR_WELCOME",
+      "category": "grammar",
+      "severity": "error",
+      "description": "your welcome should be you're welcome.",
+      "pattern": "\\byour\\s+(?P<w>welcome)\\b",
+      "flags": "i",
+      "message": "Use \"you're welcome\" (you are welcome).",
+      "replace": "you're {w}",
+      "trigger": [
+        "your"
+      ],
+      "skip_if_followed_by": [
+        "mat",
+        "message",
+        "email",
+        "letter",
+        "speech",
+        "gift",
+        "package",
+        "party",
+        "card",
+        "note",
+        "call",
+        "page",
+        "tour",
+        "pack",
+        "kit",
+        "basket",
+        "board",
+        "sign",
+        "song",
+        "video",
+        "speech"
+      ],
+      "examples": {
+        "positive": [
+          "Your welcome to join us.",
+          "Your welcome."
+        ],
+        "negative": [
+          "You're welcome.",
+          "Your welcome mat is outside."
+        ]
+      }
+    },
+    {
+      "id": "YOUR_YOURE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "your + verb/adverb should be you're.",
+      "pattern": "\\byour\\s+(?P<v>going to|gonna|doing|not|welcome|too|always|probably|definitely|obviously|clearly|already|here|there)\\b",
+      "flags": "i",
+      "message": "Use \"you're\" (= you are) here.",
+      "replace": "you're {v}",
+      "trigger": [
+        "your"
+      ],
+      "examples": {
+        "positive": [
+          "Your going to love this.",
+          "Your not invited.",
+          "Your always late."
+        ],
+        "negative": [
+          "You're going to love this.",
+          "Your very own desk.",
+          "Your late reply was fine.",
+          "You're not invited.",
+          "Your only option is to wait.",
+          "Your being here matters."
+        ]
+      }
+    },
+    {
+      "id": "YOURE_NOUN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "you're + noun should be your.",
+      "pattern": "\\byou're\\s+(?P<n>own|name|number|address|email|phone|account|password|car|house|dog|cat|book|money|idea|friend|life|job|code|key|turn|order|team|company|website|sister|brother|mom|dad|mother|father)\\b",
+      "flags": "i",
+      "message": "Use \"your\" (= belonging to you) here.",
+      "replace": "your {n}",
+      "trigger": [
+        "you're"
+      ],
+      "examples": {
+        "positive": [
+          "You're name is on the list.",
+          "You're car is blocking me."
+        ],
+        "negative": [
+          "Your name is on the list.",
+          "You're welcome.",
+          "You're a friend.",
+          "You're family."
+        ]
+      }
+    },
+    {
+      "id": "ITS_CONTRACTION",
+      "category": "grammar",
+      "severity": "error",
+      "description": "its + verb/article should be it's.",
+      "pattern": "\\bits\\s+(?P<v>been|going|gonna|not|a|an|the|too|really|always|probably|definitely|ok|okay|because)\\b",
+      "flags": "i",
+      "message": "Use \"it's\" (= it is / it has) here.",
+      "replace": "it's {v}",
+      "trigger": [
+        "its"
+      ],
+      "examples": {
+        "positive": [
+          "Its a beautiful day.",
+          "Its been a long time.",
+          "I think its not working."
+        ],
+        "negative": [
+          "It's a beautiful day.",
+          "Its color is red.",
+          "The dog wagged its tail.",
+          "Its very own style."
+        ]
+      }
+    },
+    {
+      "id": "ITS_OWN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "it's own should be its own.",
+      "pattern": "\\bit's\\s+(own)\\b",
+      "flags": "i",
+      "message": "Use \"its own\" (possessive).",
+      "replace": "its own",
+      "trigger": [
+        "it's"
+      ],
+      "examples": {
+        "positive": [
+          "The company changed it's own policy."
+        ],
+        "negative": [
+          "The company changed its own policy.",
+          "It's a good dog."
+        ]
+      }
+    },
+    {
+      "id": "ITS_PLURAL_APOSTROPHE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "its' should be its.",
+      "pattern": "\\bits'(?![A-Za-z])",
+      "flags": "i",
+      "message": "Write \"its\" without an apostrophe.",
+      "replace": "its",
+      "trigger": [
+        "its'"
+      ],
+      "examples": {
+        "positive": [
+          "The dog wagged its' tail."
+        ],
+        "negative": [
+          "Its tail wagged.",
+          "The dogs' tails wagged."
+        ]
+      }
+    },
+    {
+      "id": "AFFECT_NOUN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "the affect of/on should be effect.",
+      "pattern": "\\bthe\\s+(affect)\\s+(?P<p>of|on)\\b",
+      "flags": "i",
+      "message": "Use \"effect\" (the noun) here.",
+      "replace": "the effect {p}",
+      "trigger": [
+        "affect"
+      ],
+      "examples": {
+        "positive": [
+          "The affect of the storm was severe.",
+          "Consider the affect on children."
+        ],
+        "negative": [
+          "The effect of the storm was severe.",
+          "She has a flat affect.",
+          "The change affects us all."
+        ]
+      }
+    },
+    {
+      "id": "AFFECTS_OF",
+      "category": "grammar",
+      "severity": "error",
+      "description": "affects of should be effects of.",
+      "pattern": "\\b(affects)\\s+of\\b",
+      "flags": "i",
+      "message": "Use \"effects\" (the noun) here.",
+      "replace": "effects of",
+      "trigger": [
+        "affects"
+      ],
+      "examples": {
+        "positive": [
+          "The affects of the change are clear."
+        ],
+        "negative": [
+          "The effects of the change are clear.",
+          "It affects the outcome."
+        ]
+      }
+    },
+    {
+      "id": "SIDE_EFFECT_SPELLING",
+      "category": "grammar",
+      "severity": "error",
+      "description": "side affect should be side effect.",
+      "pattern": "\\bside\\s+(affect)\\b",
+      "flags": "i",
+      "message": "Use \"side effect\".",
+      "replace": "side effect",
+      "trigger": [
+        "side affect"
+      ],
+      "examples": {
+        "positive": [
+          "It may cause a side affect."
+        ],
+        "negative": [
+          "It may cause a side effect.",
+          "The side effects are mild."
+        ]
+      }
+    },
+    {
+      "id": "IN_AFFECT",
+      "category": "grammar",
+      "severity": "error",
+      "description": "in affect should be in effect.",
+      "pattern": "\\bin\\s+(affect)\\b",
+      "flags": "i",
+      "message": "Use \"in effect\".",
+      "replace": "in effect",
+      "trigger": [
+        "in affect"
+      ],
+      "examples": {
+        "positive": [
+          "The rule is in affect now."
+        ],
+        "negative": [
+          "The rule is in effect now.",
+          "That affected me."
+        ]
+      }
+    },
+    {
+      "id": "EFFECT_VERB",
+      "category": "grammar",
+      "severity": "warning",
+      "description": "modal + effect should be affect.",
+      "pattern": "\\b(?P<aux>will|would|can|could|may|might|did|does|do|not)\\s+(?P<w>effect)\\s+(?P<n>the|a|an|my|your|his|her|our|their|this|that|change|outcome|result)\\b",
+      "flags": "i",
+      "message": "Use \"affect\" (the verb) here.",
+      "replace": "{aux} affect {n}",
+      "trigger": [
+        "effect"
+      ],
+      "examples": {
+        "positive": [
+          "This may effect the outcome.",
+          "It could effect your health."
+        ],
+        "negative": [
+          "This may affect the outcome.",
+          "This may have an effect on the outcome.",
+          "The effect was immediate.",
+          "It did not effect any change in policy."
+        ]
+      }
+    },
+    {
+      "id": "THEN_THAN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Comparative + then should be than.",
+      "pattern": "\\b(?P<comp>more|less|rather|other|better|worse|greater|higher|lower|bigger|smaller|faster|slower|older|younger|sooner|later|stronger|weaker|longer|shorter|earlier|quicker|cheaper|safer|happier|nicer|simpler|taller|deeper|further|farther|cleaner|clearer|easier|harder|larger|smarter|warmer|colder|darker|brighter|louder|quieter|closer|richer|wider)\\s+(then)\\b",
+      "flags": "i",
+      "message": "Use \"than\" when comparing.",
+      "replace": "{comp} than",
+      "trigger": [
+        "then"
+      ],
+      "examples": {
+        "positive": [
+          "This is better then that.",
+          "I have more then enough.",
+          "Rather then wait, I left."
+        ],
+        "negative": [
+          "This is better than that.",
+          "We ate first, then we left.",
+          "I have more than enough.",
+          "Other than that, it was fine.",
+          "If it rains, then we stay home."
+        ]
+      }
+    },
+    {
+      "id": "LOOSE_LOSE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "modal/to + loose should be lose.",
+      "pattern": "\\b(?P<aux>don't|do not|doesn't|does not|didn't|did not|won't|will not|can't|cannot|couldn't|shouldn't|wouldn't|to|might|may|must|not)\\s+(loose)\\b",
+      "flags": "i",
+      "message": "Use \"lose\" (the verb) here; \"loose\" means not tight.",
+      "replace": "{aux} lose",
+      "trigger": [
+        "loose"
+      ],
+      "examples": {
+        "positive": [
+          "Don't loose your keys.",
+          "I don't want to loose this file."
+        ],
+        "negative": [
+          "Don't lose your keys.",
+          "The screw is loose.",
+          "The dogs are loose in the yard."
+        ]
+      }
+    },
+    {
+      "id": "LOOSING",
+      "category": "spelling",
+      "severity": "error",
+      "description": "loosing should be losing.",
+      "pattern": "\\b(loosing)\\b",
+      "flags": "i",
+      "message": "Did you mean \"losing\"?",
+      "replace": "losing",
+      "trigger": [
+        "loosing"
+      ],
+      "examples": {
+        "positive": [
+          "I'm loosing weight."
+        ],
+        "negative": [
+          "I'm losing weight.",
+          "The company is losing money."
+        ]
+      }
+    },
+    {
+      "id": "TO_TOO_DEGREE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "to + degree word should be too.",
+      "pattern": "\\bto\\s+(?P<w>much|late|soon|often|expensive|loud|tired|busy)\\b",
+      "flags": "i",
+      "message": "Use \"too\" for \"excessively\".",
+      "replace": "too {w}",
+      "trigger": [
+        "to "
+      ],
+      "examples": {
+        "positive": [
+          "It is to late to change.",
+          "There was to much noise.",
+          "I'm to tired to move."
+        ],
+        "negative": [
+          "It is too late to change.",
+          "We went to town early.",
+          "I need to buy a laptop soon.",
+          "She gave a speech to many people."
+        ]
+      }
+    },
+    {
+      "id": "ACCEPT_EXCEPT",
+      "category": "grammar",
+      "severity": "error",
+      "description": "accept for should be except for.",
+      "pattern": "\\baccept\\s+(for)\\b",
+      "flags": "i",
+      "message": "Use \"except for\".",
+      "replace": "except for",
+      "trigger": [
+        "accept"
+      ],
+      "examples": {
+        "positive": [
+          "Everyone came accept for John."
+        ],
+        "negative": [
+          "Everyone came except for John.",
+          "I accept the offer."
+        ]
+      }
+    },
+    {
+      "id": "WEATHER_WHETHER",
+      "category": "grammar",
+      "severity": "error",
+      "description": "weather or not should be whether or not.",
+      "pattern": "\\bweather\\s+(or not)\\b",
+      "flags": "i",
+      "message": "Use \"whether\".",
+      "replace": "whether {rest}",
+      "trigger": [
+        "weather"
+      ],
+      "examples": {
+        "positive": [
+          "I don't know weather or not to go."
+        ],
+        "negative": [
+          "I don't know whether or not to go.",
+          "The weather is nice."
+        ]
+      }
+    },
+    {
+      "id": "PASSED_PAST",
+      "category": "grammar",
+      "severity": "error",
+      "description": "the passed few should be the past few.",
+      "pattern": "\\bthe\\s+(passed)\\s+(?P<n>few|year|years|week|weeks|month|months|decade|decades|day|days|summer|winter|spring|autumn|weekend|century|several)\\b",
+      "flags": "i",
+      "message": "Use \"past\" here.",
+      "replace": "the past {n}",
+      "trigger": [
+        "passed"
+      ],
+      "examples": {
+        "positive": [
+          "The passed few days have been busy."
+        ],
+        "negative": [
+          "The past few days have been busy.",
+          "He passed the exam."
+        ]
+      }
+    },
+    {
+      "id": "ADVICE_ADVISE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Verb slot + advice should be advise.",
+      "pattern": "\\b(?P<v>please|to|can you|could you|would you|should|will you|need to|let me)\\s+(advice)\\b",
+      "flags": "i",
+      "message": "Use \"advise\" (the verb) here.",
+      "replace": "{v} advise",
+      "trigger": [
+        "advice"
+      ],
+      "examples": {
+        "positive": [
+          "Please advice me on this.",
+          "I need to advice the team."
+        ],
+        "negative": [
+          "Please advise me on this.",
+          "I need some advice.",
+          "Her advice was helpful."
+        ]
+      }
+    },
+    {
+      "id": "APART_OF",
+      "category": "grammar",
+      "severity": "error",
+      "description": "apart of should be a part of.",
+      "pattern": "\\bapart\\s+of\\b",
+      "flags": "i",
+      "message": "Use \"a part of\".",
+      "replace": "a part of",
+      "trigger": [
+        "apart"
+      ],
+      "examples": {
+        "positive": [
+          "It is apart of the plan."
+        ],
+        "negative": [
+          "It is a part of the plan.",
+          "Apart from that, it is fine."
+        ]
+      }
+    },
+    {
+      "id": "EVERYDAY_ADVERB",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Verb + everyday should be every day.",
+      "pattern": "\\b(?P<v>go|goes|went|going|come|comes|came|coming|do|does|did|eat|eats|ate|see|sees|saw|work|works|worked|run|runs|ran|talk|talks|walk|walks|write|writes|wrote|call|calls|called|check|checks|use|uses|used|practice|practices|practiced)\\s+(everyday)\\b",
+      "flags": "i",
+      "message": "Use \"every day\" (two words) as an adverb.",
+      "replace": "{v} every day",
+      "trigger": [
+        "everyday"
+      ],
+      "examples": {
+        "positive": [
+          "I go everyday.",
+          "She works everyday."
+        ],
+        "negative": [
+          "I go every day.",
+          "Everyday life is busy.",
+          "It is an everyday occurrence."
+        ]
+      }
+    },
+    {
+      "id": "LEAD_LED",
+      "category": "grammar",
+      "severity": "error",
+      "description": "have/has/had + lead should be led.",
+      "pattern": "\\b(?P<aux>have|has|had|having)\\s+(lead)\\s+to\\b",
+      "flags": "i",
+      "message": "Use \"led\" (past tense of lead).",
+      "replace": "{aux} led to",
+      "trigger": [
+        "lead"
+      ],
+      "examples": {
+        "positive": [
+          "This has lead to problems.",
+          "The change had lead to delays."
+        ],
+        "negative": [
+          "This has led to problems.",
+          "He will lead the team.",
+          "They have lead pipes."
+        ]
+      }
+    },
+    {
+      "id": "WHOSE_WHOS",
+      "category": "grammar",
+      "severity": "error",
+      "description": "who's + noun should be whose.",
+      "pattern": "\\bwho's\\s+(?P<n>turn|name|fault|idea|job|car|book|phone|house|dog|cat|money|problem|responsibility|decision|side|team|project|file|account|email|number|address|choice|version|bag|seat|desk|cup|password|fault)\\b",
+      "flags": "i",
+      "message": "Use \"whose\" (possessive) here.",
+      "replace": "whose {n}",
+      "trigger": [
+        "who's"
+      ],
+      "examples": {
+        "positive": [
+          "Who's turn is it?",
+          "I wonder who's idea this was."
+        ],
+        "negative": [
+          "Who's coming to dinner?",
+          "Whose turn is it?",
+          "Who is right?"
+        ]
+      }
+    },
+    {
+      "id": "USED_TO",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Subject + use to should be used to.",
+      "pattern": "\\b(?P<p>I|you|we|they|he|she|it)\\s+(use)\\s+to\\b",
+      "flags": "i",
+      "message": "Use \"used to\" here.",
+      "replace": "{p} used to",
+      "trigger": [
+        "use to"
+      ],
+      "examples": {
+        "positive": [
+          "I use to live there.",
+          "We use to be friends."
+        ],
+        "negative": [
+          "I used to live there.",
+          "I didn't use to like coffee.",
+          "We use tools to build things."
+        ]
+      }
+    }
+  ]
+}

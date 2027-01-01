@@ -1,0 +1,33 @@
+{
+  "name": "spelling",
+  "description": "Dictionary spelling check with suggestions, plus a few well-known misspellings.",
+  "rules": [
+    {
+      "id": "SPELLING",
+      "category": "spelling",
+      "severity": "warning",
+      "description": "Word not in the bundled or user dictionary.",
+      "handler": "spelling",
+      "options": {"min_length": 3},
+      "examples": {
+        "positive": ["I recieve many emails every day.", "This is definately the right choice.", "She is a freind of mine."],
+        "negative": ["I receive many emails every day.", "This is definitely the right choice.", "She is a friend of mine.", "The API returns JSON over HTTPS.", "Visit example.com for details.", "We shipped v2 of the CLI."]
+      }
+    },
+    {
+      "id": "ALOT",
+      "category": "spelling",
+      "severity": "error",
+      "description": "alot -> a lot",
+      "pattern": "\\balot\\b",
+      "flags": "i",
+      "message": "Use \"a lot\" (two words).",
+      "replace": "a lot",
+      "trigger": ["alot"],
+      "examples": {
+        "positive": ["I learned alot from that talk."],
+        "negative": ["I learned a lot from that talk."]
+      }
+    }
+  ]
+}

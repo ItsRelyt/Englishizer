@@ -1,0 +1,22 @@
+# Supplement to words.txt.gz: British/Commonwealth spellings and common
+# modern technical words that the base list does not contain.
+# One word per line; grow this file freely. See docs/EXTENDING.md.
+prioritise prioritised prioritises prioritising
+customise customised customises customising
+acknowledgement acknowledgements
+ageing aluminium artefact artefacts catalogue catalogues cheque cosy
+enrol enrols enrolled enrolling fulfil fulfils fulfilled fulfilling
+jewellery labour labours laboured metre metres modelling offence offences
+practise practised practises practising pyjamas sceptical storey storeys tyre tyres
+whilst amongst learnt spelt
+lockdown lockdowns renewables
+podcast podcasts smartphone smartphones livestream livestreams
+onboarding preorder preorders
+unsubscribe webhook webhooks changelog codebase codebases dataset datasets
+email emails online offline username usernames localhost
+backend frontend devops roadmap standup timezone timezones
+screenshot screenshots dropdown toolbar sidebar navbar checkbox checkboxes
+textarea renderer refactor refactored refactoring
+autocomplete autocorrect spellcheck spellchecker spellcheckers
+keystroke keystrokes hotkey hotkeys overlay overlays
+emailing

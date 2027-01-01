@@ -1,0 +1,502 @@
+{
+  "name": "grammar",
+  "description": "Agreement, tense and contraction rules with narrow, tested triggers.",
+  "rules": [
+    {
+      "id": "HE_DONT",
+      "category": "grammar",
+      "severity": "error",
+      "description": "he/she/it + don't.",
+      "pattern": "\\b(?P<p>he|she|it)\\s+(don't)\\b",
+      "flags": "i",
+      "message": "Use \"doesn't\" with \"{p}\".",
+      "replace": "{p} doesn't",
+      "trigger": [
+        "don't"
+      ],
+      "examples": {
+        "positive": [
+          "He don't know the answer.",
+          "It don't work."
+        ],
+        "negative": [
+          "He doesn't know the answer.",
+          "They don't know.",
+          "I don't know."
+        ]
+      }
+    },
+    {
+      "id": "THEY_WAS",
+      "category": "grammar",
+      "severity": "error",
+      "description": "they/we/you + was.",
+      "pattern": "\\b(?P<p>they|we|you)\\s+(was)\\b",
+      "flags": "i",
+      "message": "Use \"were\" with \"{p}\".",
+      "replace": "{p} were",
+      "trigger": [
+        "was"
+      ],
+      "examples": {
+        "positive": [
+          "They was late to the meeting.",
+          "We was there.",
+          "You was right."
+        ],
+        "negative": [
+          "They were late to the meeting.",
+          "It was late.",
+          "He was there."
+        ]
+      }
+    },
+    {
+      "id": "HE_WERE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "he/she/it + were outside subjunctive contexts.",
+      "pattern": "\\b(?P<p>he|she|it)\\s+(were)\\b",
+      "flags": "i",
+      "message": "Use \"was\" with \"{p}\".",
+      "replace": "{p} was",
+      "trigger": [
+        "were"
+      ],
+      "skip_if_preceded_by": [
+        "if",
+        "as",
+        "though",
+        "wish",
+        "wishes",
+        "suppose",
+        "supposing",
+        "unless",
+        "whether",
+        "what"
+      ],
+      "examples": {
+        "positive": [
+          "He were late to work.",
+          "She were happy about it."
+        ],
+        "negative": [
+          "He was late to work.",
+          "If he were taller, he would reach it.",
+          "She acts as though she were right.",
+          "I wish it were Friday.",
+          "Suppose it were true."
+        ]
+      }
+    },
+    {
+      "id": "HE_HAVE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "he/she/it + have without an auxiliary.",
+      "pattern": "\\b(?P<p>he|she|it)\\s+(have)\\b",
+      "flags": "i",
+      "message": "Use \"has\" with \"{p}\".",
+      "replace": "{p} has",
+      "trigger": [
+        "have"
+      ],
+      "skip_if_preceded_by": [
+        "does",
+        "did",
+        "do",
+        "will",
+        "would",
+        "can",
+        "could",
+        "may",
+        "might",
+        "should",
+        "must",
+        "doesn't",
+        "didn't",
+        "won't",
+        "can't",
+        "couldn't",
+        "to",
+        "let",
+        "lets",
+        "not",
+        "shall"
+      ],
+      "examples": {
+        "positive": [
+          "He have a car.",
+          "She have two dogs."
+        ],
+        "negative": [
+          "He has a car.",
+          "Does he have a car?",
+          "They have a car.",
+          "Did she have fun?",
+          "Let him have it."
+        ]
+      }
+    },
+    {
+      "id": "THEY_HAS",
+      "category": "grammar",
+      "severity": "error",
+      "description": "they/we/you/I + has.",
+      "pattern": "\\b(?P<p>they|we|you|I)\\s+(has)\\b",
+      "message": "Use \"have\" with \"{p}\".",
+      "replace": "{p} have",
+      "trigger": [
+        "has"
+      ],
+      "examples": {
+        "positive": [
+          "They has a new plan.",
+          "We has been waiting.",
+          "I has a dream."
+        ],
+        "negative": [
+          "They have a new plan.",
+          "She has a plan.",
+          "He has been waiting."
+        ]
+      },
+      "flags": "i"
+    },
+    {
+      "id": "MODAL_PAST",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Modal + past tense should be the base form.",
+      "pattern": "\\b(?P<m>didn't|did not|doesn't|does not|don't|do not|won't|will not|can't|cannot|can not|couldn't|shouldn't|wouldn't|mustn't)\\s+(?P<w>went|saw|ate|took|came|gave|got|made|knew|thought|told|found|left|felt|became|began|ran|spoke|wrote|broke|chose|drove|bought|brought|caught|taught|sold|paid|said|sent|built|spent|won|lost|met|sat|stood|understood|heard|held|kept|slept|swam|sang|drank|threw|flew|grew|drew|wore|tore|froze|stole|shook|hid|bit|fell|rose|rode|woke)\\b",
+      "flags": "i",
+      "message": "Use the base form of the verb after \"{m}\".",
+      "replace": "{m} {w}",
+      "trigger": [
+        "n't",
+        "not "
+      ],
+      "translate": {
+        "w": {
+          "went": "go",
+          "saw": "see",
+          "ate": "eat",
+          "took": "take",
+          "came": "come",
+          "gave": "give",
+          "got": "get",
+          "made": "make",
+          "knew": "know",
+          "thought": "think",
+          "told": "tell",
+          "found": "find",
+          "left": "leave",
+          "felt": "feel",
+          "became": "become",
+          "began": "begin",
+          "ran": "run",
+          "spoke": "speak",
+          "wrote": "write",
+          "broke": "break",
+          "chose": "choose",
+          "drove": "drive",
+          "bought": "buy",
+          "brought": "bring",
+          "caught": "catch",
+          "taught": "teach",
+          "sold": "sell",
+          "paid": "pay",
+          "said": "say",
+          "sent": "send",
+          "built": "build",
+          "spent": "spend",
+          "won": "win",
+          "lost": "lose",
+          "met": "meet",
+          "sat": "sit",
+          "stood": "stand",
+          "understood": "understand",
+          "heard": "hear",
+          "held": "hold",
+          "kept": "keep",
+          "slept": "sleep",
+          "swam": "swim",
+          "sang": "sing",
+          "drank": "drink",
+          "threw": "throw",
+          "flew": "fly",
+          "grew": "grow",
+          "drew": "draw",
+          "wore": "wear",
+          "tore": "tear",
+          "froze": "freeze",
+          "stole": "steal",
+          "shook": "shake",
+          "hid": "hide",
+          "bit": "bite",
+          "fell": "fall",
+          "rose": "rise",
+          "rode": "ride",
+          "woke": "wake"
+        }
+      },
+      "examples": {
+        "positive": [
+          "I didn't went to the store.",
+          "She didn't saw him.",
+          "We cannot found the keys."
+        ],
+        "negative": [
+          "I didn't go to the store.",
+          "She didn't see him.",
+          "We went to the store.",
+          "I did go to the store.",
+          "He not saw the sign?"
+        ]
+      }
+    },
+    {
+      "id": "PERFECT_PAST",
+      "category": "grammar",
+      "severity": "error",
+      "description": "have/has/had + past tense should be the past participle.",
+      "pattern": "\\b(?P<aux>have|has|had|haven't|hasn't|hadn't|i've|we've|they've|you've|he's|she's|it's)\\s+(?P<w>went|saw|ate|took|gave|knew|wrote|broke|chose|drove|spoke|began|ran|came|became|did|drank|sang|swam|rang|threw|flew|grew|drew|wore|tore|froze|stole|shook|hid|bit|fell|rose|rode|woke)\\b",
+      "flags": "i",
+      "message": "Use the past participle after \"{aux}\".",
+      "replace": "{aux} {w}",
+      "trigger": [
+        "have",
+        "has",
+        "had",
+        "'ve",
+        "'s"
+      ],
+      "translate": {
+        "w": {
+          "went": "gone",
+          "saw": "seen",
+          "ate": "eaten",
+          "took": "taken",
+          "gave": "given",
+          "knew": "known",
+          "wrote": "written",
+          "broke": "broken",
+          "chose": "chosen",
+          "drove": "driven",
+          "spoke": "spoken",
+          "began": "begun",
+          "ran": "run",
+          "came": "come",
+          "became": "become",
+          "did": "done",
+          "drank": "drunk",
+          "sang": "sung",
+          "swam": "swum",
+          "rang": "rung",
+          "threw": "thrown",
+          "flew": "flown",
+          "grew": "grown",
+          "drew": "drawn",
+          "wore": "worn",
+          "tore": "torn",
+          "froze": "frozen",
+          "stole": "stolen",
+          "shook": "shaken",
+          "hid": "hidden",
+          "bit": "bitten",
+          "fell": "fallen",
+          "rose": "risen",
+          "rode": "ridden",
+          "woke": "woken"
+        }
+      },
+      "examples": {
+        "positive": [
+          "I have went home already.",
+          "She has ate her lunch.",
+          "We had drank too much."
+        ],
+        "negative": [
+          "I have gone home already.",
+          "She has eaten her lunch.",
+          "We had a great time.",
+          "They went home.",
+          "She's happy."
+        ]
+      }
+    },
+    {
+      "id": "COMPARATIVE_DOUBLE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Double comparative like more better.",
+      "pattern": "\\b(?P<m>more|most|less|least)\\s+(?P<w>better|best|worse|worst|bigger|biggest|smaller|smallest|faster|fastest|slower|slowest|easier|easiest|harder|hardest|greater|greatest|higher|highest|lower|lowest|older|oldest|younger|youngest|sooner|soonest|later|longer|longest|shorter|shortest|stronger|strongest|weaker|weakest|larger|largest|earlier|earliest|quicker|quickest|cheaper|cheapest|safer|safest|happier|happiest|nicer|nicest|simpler|simplest|taller|tallest|deeper|deepest|further|furthest|farther|farthest|colder|coldest|warmer|warmest|darker|darkest|brighter|brightest|louder|loudest|quieter|quietest|closer|closest|smarter|smartest|richer|richest|poorer|poorest|cleaner|cleanest|clearer|clearest|wider|widest|narrower|narrowest|thinner|thinnest|thicker|thickest|heavier|heaviest|lighter|lightest|sweeter|sweetest|funnier|funniest|prettier|prettiest|uglier|ugliest)\\b",
+      "flags": "i",
+      "message": "Use \"{w}\" without \"{m}\".",
+      "replace": "{w}",
+      "trigger": [
+        "more ",
+        "most ",
+        "less ",
+        "least "
+      ],
+      "examples": {
+        "positive": [
+          "This is more better.",
+          "It was the most easiest test."
+        ],
+        "negative": [
+          "This is better than before.",
+          "The most important thing is speed.",
+          "More people came.",
+          "She is the best player."
+        ]
+      }
+    },
+    {
+      "id": "CONTRACTION_NO_APOSTROPHE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Common contractions written without an apostrophe.",
+      "pattern": "\\b(?P<w>dont|isnt|arent|wasnt|werent|didnt|doesnt|couldnt|shouldnt|wouldnt|havent|hasnt|hadnt|im|ive|youre|theyre|weve|thats|whats|theres|heres|whos|mustnt|aint|youd|youll|theyve|wouldve|couldve|shouldve|hes|shes)\\b",
+      "flags": "i",
+      "message": "This contraction is missing an apostrophe.",
+      "replace": "{w}",
+      "trigger": [
+        "n't",
+        "dont",
+        "isnt",
+        "arent",
+        "wasnt",
+        "werent",
+        "didnt",
+        "doesnt",
+        "couldnt",
+        "shouldnt",
+        "wouldnt",
+        "havent",
+        "hasnt",
+        "hadnt",
+        "im",
+        "ive",
+        "youre",
+        "theyre",
+        "weve",
+        "thats",
+        "whats",
+        "theres",
+        "heres",
+        "whos",
+        "mustnt",
+        "aint",
+        "youd",
+        "youll",
+        "theyve",
+        "wouldve",
+        "couldve",
+        "shouldve",
+        "hes",
+        "shes"
+      ],
+      "translate": {
+        "w": {
+          "dont": "don't",
+          "isnt": "isn't",
+          "arent": "aren't",
+          "wasnt": "wasn't",
+          "werent": "weren't",
+          "didnt": "didn't",
+          "doesnt": "doesn't",
+          "couldnt": "couldn't",
+          "shouldnt": "shouldn't",
+          "wouldnt": "wouldn't",
+          "havent": "haven't",
+          "hasnt": "hasn't",
+          "hadnt": "hadn't",
+          "im": "I'm",
+          "ive": "I've",
+          "youre": "you're",
+          "theyre": "they're",
+          "weve": "we've",
+          "thats": "that's",
+          "whats": "what's",
+          "theres": "there's",
+          "heres": "here's",
+          "whos": "who's",
+          "mustnt": "mustn't",
+          "aint": "ain't",
+          "youd": "you'd",
+          "youll": "you'll",
+          "theyve": "they've",
+          "wouldve": "would've",
+          "couldve": "could've",
+          "shouldve": "should've",
+          "hes": "he's",
+          "shes": "she's"
+        }
+      },
+      "examples": {
+        "positive": [
+          "I dont know what to do.",
+          "Theyre coming over later.",
+          "Im not sure about that."
+        ],
+        "negative": [
+          "I don't know what to do.",
+          "He is ill today.",
+          "The ID is missing.",
+          "Let's go.",
+          "He spoke of his wont to walk."
+        ]
+      }
+    },
+    {
+      "id": "LETS_GO",
+      "category": "grammar",
+      "severity": "error",
+      "description": "lets + verb should be let's.",
+      "pattern": "\\A(lets)\\s+(?P<v>go|do|see|start|begin|try|make|say|talk|check|look|be|get|take|not|have|keep|find|call|ask|discuss|review|ship|fix|test)\\b",
+      "flags": "i",
+      "message": "Use \"let's\" (= let us) here.",
+      "replace": "let's {v}",
+      "trigger": [
+        "lets"
+      ],
+      "examples": {
+        "positive": [
+          "Lets go to the park.",
+          "Lets try again."
+        ],
+        "negative": [
+          "Let's go to the park.",
+          "He lets me borrow it.",
+          "She lets the dog out."
+        ]
+      }
+    },
+    {
+      "id": "SHOULD_OF",
+      "category": "grammar",
+      "severity": "error",
+      "description": "should/would/could + of.",
+      "pattern": "\\b(?P<m>should|would|could|must|might|may)\\s+(of)\\b",
+      "flags": "i",
+      "message": "Use \"have\" instead of \"of\".",
+      "replace": "{m} have",
+      "trigger": [
+        " of"
+      ],
+      "examples": {
+        "positive": [
+          "I should of called you.",
+          "We could of won the game."
+        ],
+        "negative": [
+          "I should have called you.",
+          "A couple of friends came.",
+          "It is one of many options."
+        ]
+      }
+    }
+  ]
+}

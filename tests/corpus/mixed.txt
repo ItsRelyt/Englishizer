@@ -1,0 +1,21 @@
+Release checklist
+
+- Confirm that the installer works on a clean machine.
+- Check the licence file and the version number.
+- Run the test suite with "python tests/run_tests.py" and read the output.
+- Ask two people to try the tool for an hour and write down what they liked.
+
+Notes
+
+The engine does not use a model, a network call or a download. Everything it
+knows lives in the repository: a word list, a set of rule files and a small
+amount of Python. That makes the behaviour predictable, and it makes the
+binary small. The trade-off is obvious. A rule-based checker can catch the
+things someone anticipated, such as a doubled word, a missing apostrophe or
+an article that does not agree with the noun that follows it. It cannot
+reliably catch a sentence that is grammatical but confused, and it will never
+rewrite a paragraph for you. That is the honest ceiling.
+
+Version 0.1 ships with about 60 rules. The team expects to add another 20 or
+30 over the next month, mostly in areas where a narrow pattern can be proven
+safe, such as agreement after a determiner or a tense slip after a modal verb.

@@ -1,0 +1,498 @@
+{
+  "name": "style",
+  "description": "Wordiness, redundancy and informal forms. Low severity, never errors.",
+  "rules": [
+    {
+      "id": "WORDY_IN_ORDER_TO",
+      "category": "style",
+      "severity": "hint",
+      "description": "in order to -> to",
+      "pattern": "\\bin\\s+order\\s+to\\b",
+      "flags": "i",
+      "message": "Consider \"to\" instead of \"in order to\".",
+      "replace": "to",
+      "trigger": [
+        "order to"
+      ],
+      "examples": {
+        "positive": [
+          "We did it in order to save time."
+        ],
+        "negative": [
+          "We did it to save time.",
+          "Everything is in order today."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_DUE_TO_FACT",
+      "category": "style",
+      "severity": "hint",
+      "description": "due to the fact that -> because",
+      "pattern": "\\bdue\\s+to\\s+the\\s+fact\\s+that\\b",
+      "flags": "i",
+      "message": "Consider \"because\".",
+      "replace": "because",
+      "trigger": [
+        "fact that"
+      ],
+      "examples": {
+        "positive": [
+          "It failed due to the fact that the disk was full."
+        ],
+        "negative": [
+          "It failed because the disk was full."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_AT_THIS_POINT",
+      "category": "style",
+      "severity": "hint",
+      "description": "at this point in time -> now",
+      "pattern": "\\bat\\s+this\\s+point\\s+in\\s+time\\b",
+      "flags": "i",
+      "message": "Consider \"now\".",
+      "replace": "now",
+      "trigger": [
+        "point in time"
+      ],
+      "examples": {
+        "positive": [
+          "At this point in time we are done."
+        ],
+        "negative": [
+          "Now we are done.",
+          "At this point, we should stop."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_IN_EVENT_THAT",
+      "category": "style",
+      "severity": "hint",
+      "description": "in the event that -> if",
+      "pattern": "\\bin\\s+the\\s+event\\s+that\\b",
+      "flags": "i",
+      "message": "Consider \"if\".",
+      "replace": "if",
+      "trigger": [
+        "event that"
+      ],
+      "examples": {
+        "positive": [
+          "In the event that it rains, we stay home."
+        ],
+        "negative": [
+          "If it rains, we stay home."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_LARGE_NUMBER_OF",
+      "category": "style",
+      "severity": "hint",
+      "description": "a large number of -> many",
+      "pattern": "\\ba\\s+large\\s+number\\s+of\\b",
+      "flags": "i",
+      "message": "Consider \"many\".",
+      "replace": "many",
+      "trigger": [
+        "number of"
+      ],
+      "examples": {
+        "positive": [
+          "A large number of users complained."
+        ],
+        "negative": [
+          "Many users complained.",
+          "A number of users complained."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_HAS_ABILITY_TO",
+      "category": "style",
+      "severity": "hint",
+      "description": "has the ability to -> can",
+      "pattern": "\\b(?P<s>has|have|had)\\s+the\\s+ability\\s+to\\b",
+      "flags": "i",
+      "message": "Consider \"can\".",
+      "replace": "can",
+      "trigger": [
+        "ability to"
+      ],
+      "examples": {
+        "positive": [
+          "The engine has the ability to parse prose."
+        ],
+        "negative": [
+          "The engine can parse prose."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_IN_SPITE_OF_FACT",
+      "category": "style",
+      "severity": "hint",
+      "description": "in spite of the fact that -> although",
+      "pattern": "\\bin\\s+spite\\s+of\\s+the\\s+fact\\s+that\\b",
+      "flags": "i",
+      "message": "Consider \"although\".",
+      "replace": "although",
+      "trigger": [
+        "spite"
+      ],
+      "examples": {
+        "positive": [
+          "In spite of the fact that it rained, we walked."
+        ],
+        "negative": [
+          "Although it rained, we walked.",
+          "In spite of the rain, we walked."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_WITH_REGARD_TO",
+      "category": "style",
+      "severity": "hint",
+      "description": "with regard to -> about",
+      "pattern": "\\bwith\\s+regard\\s+to\\b",
+      "flags": "i",
+      "message": "Consider \"about\".",
+      "replace": "about",
+      "trigger": [
+        "regard to"
+      ],
+      "examples": {
+        "positive": [
+          "With regard to your request, it is approved."
+        ],
+        "negative": [
+          "About your request, it is approved.",
+          "She has no regard to the rules."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_PRIOR_TO",
+      "category": "style",
+      "severity": "hint",
+      "description": "prior to -> before",
+      "pattern": "\\bprior\\s+to\\b",
+      "flags": "i",
+      "message": "Consider \"before\".",
+      "replace": "before",
+      "trigger": [
+        "prior to"
+      ],
+      "examples": {
+        "positive": [
+          "Prior to the meeting, we prepared notes."
+        ],
+        "negative": [
+          "Before the meeting, we prepared notes."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_SUBSEQUENT_TO",
+      "category": "style",
+      "severity": "hint",
+      "description": "subsequent to -> after",
+      "pattern": "\\bsubsequent\\s+to\\b",
+      "flags": "i",
+      "message": "Consider \"after\".",
+      "replace": "after",
+      "trigger": [
+        "subsequent to"
+      ],
+      "examples": {
+        "positive": [
+          "Subsequent to the audit, the fix shipped."
+        ],
+        "negative": [
+          "After the audit, the fix shipped."
+        ]
+      }
+    },
+    {
+      "id": "WORDY_VAST_MAJORITY",
+      "category": "style",
+      "severity": "hint",
+      "description": "the vast majority of -> most",
+      "pattern": "\\bthe\\s+vast\\s+majority\\s+of\\b",
+      "flags": "i",
+      "message": "Consider \"most\".",
+      "replace": "most",
+      "trigger": [
+        "vast majority"
+      ],
+      "examples": {
+        "positive": [
+          "The vast majority of people agree."
+        ],
+        "negative": [
+          "Most people agree."
+        ]
+      }
+    },
+    {
+      "id": "REDUNDANT_END_RESULT",
+      "category": "style",
+      "severity": "hint",
+      "description": "end result -> result",
+      "pattern": "\\bend\\s+result\\b",
+      "flags": "i",
+      "message": "Consider \"result\".",
+      "replace": "result",
+      "trigger": [
+        "end result"
+      ],
+      "examples": {
+        "positive": [
+          "In the end result, it worked."
+        ],
+        "negative": [
+          "The result was good.",
+          "It came to an end."
+        ]
+      }
+    },
+    {
+      "id": "REDUNDANT_PAST_HISTORY",
+      "category": "style",
+      "severity": "hint",
+      "description": "past history -> history",
+      "pattern": "\\bpast\\s+history\\b",
+      "flags": "i",
+      "message": "Consider \"history\".",
+      "replace": "history",
+      "trigger": [
+        "past history"
+      ],
+      "examples": {
+        "positive": [
+          "The past history of the site matters."
+        ],
+        "negative": [
+          "The history of the site matters.",
+          "The past is gone."
+        ]
+      }
+    },
+    {
+      "id": "REDUNDANT_REPLY_BACK",
+      "category": "style",
+      "severity": "hint",
+      "description": "reply back -> reply",
+      "pattern": "\\b(?P<v>reply|revert|return|respond)\\s+back\\b",
+      "flags": "i",
+      "message": "Consider \"{v}\" without \"back\".",
+      "replace": "{v}",
+      "trigger": [
+        "back"
+      ],
+      "examples": {
+        "positive": [
+          "Please reply back to me.",
+          "We will revert back soon."
+        ],
+        "negative": [
+          "Please reply to me.",
+          "We will revert soon.",
+          "Please step back."
+        ]
+      }
+    },
+    {
+      "id": "REDUNDANT_JOIN_TOGETHER",
+      "category": "style",
+      "severity": "hint",
+      "description": "join/merge/combine together",
+      "pattern": "\\b(?P<v>join|merge|combine|connect|collaborate)\\s+together\\b",
+      "flags": "i",
+      "message": "Consider \"{v}\" without \"together\".",
+      "replace": "{v}",
+      "trigger": [
+        "together"
+      ],
+      "examples": {
+        "positive": [
+          "We join together to win.",
+          "Let us combine together these lists."
+        ],
+        "negative": [
+          "We join the team.",
+          "Let us combine these lists.",
+          "They worked together."
+        ]
+      }
+    },
+    {
+      "id": "REDUNDANT_REPEAT_AGAIN",
+      "category": "style",
+      "severity": "hint",
+      "description": "repeat again -> repeat",
+      "pattern": "\\b(?P<v>repeat|recur|reiterate)\\s+again\\b",
+      "flags": "i",
+      "message": "Consider \"{v}\" without \"again\".",
+      "replace": "{v}",
+      "trigger": [
+        "again"
+      ],
+      "examples": {
+        "positive": [
+          "Please repeat again what you said."
+        ],
+        "negative": [
+          "Please repeat what you said.",
+          "Try again."
+        ]
+      }
+    },
+    {
+      "id": "IRREGARDLESS",
+      "category": "style",
+      "severity": "hint",
+      "description": "irregardless -> regardless",
+      "pattern": "\\birregardless\\b",
+      "flags": "i",
+      "message": "Use \"regardless\".",
+      "replace": "regardless",
+      "trigger": [
+        "irregardless"
+      ],
+      "examples": {
+        "positive": [
+          "Irregardless of the weather, we sail."
+        ],
+        "negative": [
+          "Regardless of the weather, we sail."
+        ]
+      }
+    },
+    {
+      "id": "ANYWAYS",
+      "category": "style",
+      "severity": "hint",
+      "description": "anyways -> anyway",
+      "pattern": "\\banyways\\b",
+      "flags": "i",
+      "message": "Use \"anyway\".",
+      "replace": "anyway",
+      "trigger": [
+        "anyways"
+      ],
+      "examples": {
+        "positive": [
+          "Anyways, that is my plan."
+        ],
+        "negative": [
+          "Anyway, that is my plan."
+        ]
+      }
+    },
+    {
+      "id": "ALRIGHT",
+      "category": "style",
+      "severity": "hint",
+      "description": "alright -> all right",
+      "pattern": "\\balright\\b",
+      "flags": "i",
+      "message": "In formal writing, use \"all right\".",
+      "replace": "all right",
+      "trigger": [
+        "alright"
+      ],
+      "examples": {
+        "positive": [
+          "Alright, let us begin."
+        ],
+        "negative": [
+          "All right, let us begin."
+        ]
+      }
+    },
+    {
+      "id": "THRU",
+      "category": "style",
+      "severity": "hint",
+      "description": "thru -> through",
+      "pattern": "\\bthru\\b",
+      "flags": "i",
+      "message": "In formal writing, use \"through\".",
+      "replace": "through",
+      "trigger": [
+        "thru"
+      ],
+      "examples": {
+        "positive": [
+          "Monday thru Friday we are open."
+        ],
+        "negative": [
+          "Monday through Friday we are open."
+        ]
+      }
+    },
+    {
+      "id": "INFORMAL_GONNA",
+      "category": "style",
+      "severity": "hint",
+      "description": "gonna -> going to",
+      "pattern": "\\b(?P<w>gonna|wanna|gotta|kinda|sorta)\\b",
+      "flags": "i",
+      "message": "Avoid informal contractions in formal writing.",
+      "replace": "{w}",
+      "trigger": [
+        "gonna",
+        "wanna",
+        "gotta",
+        "kinda",
+        "sorta"
+      ],
+      "translate": {
+        "w": {
+          "gonna": "going to",
+          "wanna": "want to",
+          "gotta": "have to",
+          "kinda": "kind of",
+          "sorta": "sort of"
+        }
+      },
+      "examples": {
+        "positive": [
+          "We gonna ship it today.",
+          "I wanna try it."
+        ],
+        "negative": [
+          "We are going to ship it today.",
+          "I want to try it."
+        ]
+      }
+    },
+    {
+      "id": "FOR_AWHILE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "for awhile -> for a while",
+      "pattern": "\\bfor\\s+(awhile)\\b",
+      "flags": "i",
+      "message": "Use \"for a while\".",
+      "replace": "for a while",
+      "trigger": [
+        "awhile"
+      ],
+      "examples": {
+        "positive": [
+          "I waited for awhile."
+        ],
+        "negative": [
+          "I waited for a while.",
+          "We stayed awhile."
+        ]
+      }
+    }
+  ]
+}

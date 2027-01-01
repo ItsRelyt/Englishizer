@@ -1,0 +1,313 @@
+{
+  "name": "mechanics",
+  "description": "Capitalization, spacing, punctuation and the most reliable mechanical patterns.",
+  "rules": [
+    {
+      "id": "DOUBLE_WORD",
+      "category": "grammar",
+      "severity": "error",
+      "description": "A word repeated twice in a row.",
+      "pattern": "\\b(?P<w>[A-Za-z]+)(?P<sp>[ \\t]+)(?P=w)\\b",
+      "flags": "i",
+      "message": "Repeated word \"{w}\".",
+      "replace": "{w}",
+      "case": "preserve",
+      "skip_if_group_in": {
+        "w": [
+          "that",
+          "had",
+          "ha",
+          "bye",
+          "so",
+          "no",
+          "blah",
+          "knock",
+          "yada",
+          "tut",
+          "is",
+          "very",
+          "really",
+          "do",
+          "was",
+          "what",
+          "sh"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "This is the the test.",
+          "I think we we should go now.",
+          "She said that it it was fine."
+        ],
+        "negative": [
+          "I had had enough by then.",
+          "The idea that that was possible surprised me.",
+          "He said, \"No, no, not at all.\"",
+          "It is what it is.",
+          "She is very very careful."
+        ]
+      }
+    },
+    {
+      "id": "STANDALONE_I",
+      "category": "grammar",
+      "severity": "error",
+      "description": "The pronoun I is always capitalized.",
+      "pattern": "(?<![A-Za-z'\\u2019])i(?![A-Za-z'\\u2019])(?!\\.)",
+      "message": "The pronoun \"I\" is always capitalized.",
+      "replace": "I",
+      "case": "none",
+      "examples": {
+        "positive": [
+          "When i was young, i played chess.",
+          "So i think this works."
+        ],
+        "negative": [
+          "When I was young, I played chess.",
+          "This is i.e. the same thing.",
+          "The file is called index.html.",
+          "It has a certain je ne sais quoi."
+        ]
+      }
+    },
+    {
+      "id": "I_CONTRACTION",
+      "category": "grammar",
+      "severity": "error",
+      "description": "Capitalize I in contractions.",
+      "pattern": "\\bi'(?P<suf>m|ve|ll|d)\\b",
+      "flags": "",
+      "message": "Capitalize \"I\" in this contraction.",
+      "replace": "I'{suf}",
+      "case": "none",
+      "examples": {
+        "positive": [
+          "i'm ready to go.",
+          "i've seen that movie."
+        ],
+        "negative": [
+          "I'm ready to go.",
+          "I've seen that movie.",
+          "It's fine."
+        ]
+      }
+    },
+    {
+      "id": "SENTENCE_CASE",
+      "category": "grammar",
+      "severity": "error",
+      "description": "A sentence starts with a lowercase letter.",
+      "handler": "sentence_case",
+      "examples": {
+        "positive": [
+          "this is a test.",
+          "The first sentence is fine. the second is not.",
+          "We shipped the release. it went well."
+        ],
+        "negative": [
+          "This is a test.",
+          "The first sentence is fine. The second one too.",
+          "See e.g. this example.",
+          "Use the tool. i.e. this one.",
+          "1. first item",
+          "- first item"
+        ]
+      },
+      "scope": "document"
+    },
+    {
+      "id": "PUNCT_SPACE_BEFORE",
+      "category": "punctuation",
+      "severity": "error",
+      "description": "Whitespace before a punctuation mark.",
+      "handler": "punct_space_before",
+      "examples": {
+        "positive": [
+          "Hello , world.",
+          "We went home .",
+          "Are you sure ?",
+          "Yes ; maybe."
+        ],
+        "negative": [
+          "Hello, world.",
+          "We went home.",
+          "Are you sure?",
+          "Wait . . . what?",
+          "Yes; maybe."
+        ]
+      }
+    },
+    {
+      "id": "MISSING_SPACE_AFTER_PUNCT",
+      "category": "punctuation",
+      "severity": "error",
+      "description": "A punctuation mark is not followed by a space.",
+      "handler": "missing_space_after_punct",
+      "examples": {
+        "positive": [
+          "Hello,world.",
+          "This is fine;that is not.",
+          "Really?Yes.",
+          "The end.Next sentence."
+        ],
+        "negative": [
+          "Hello, world.",
+          "This is fine; that is not.",
+          "Really? Yes.",
+          "The end. Next sentence.",
+          "Visit example.com today.",
+          "It costs 3.50 dollars.",
+          "Mr.Smith never writes spaces."
+        ]
+      }
+    },
+    {
+      "id": "REPEATED_PUNCT",
+      "category": "punctuation",
+      "severity": "error",
+      "description": "Repeated punctuation marks or a two-dot ellipsis.",
+      "handler": "repeated_punctuation",
+      "examples": {
+        "positive": [
+          "Wow!!! That is great.",
+          "Wait,, what happened?",
+          "I think so..",
+          "Really?? Tell me more."
+        ],
+        "negative": [
+          "Wow! That is great.",
+          "Wait, what happened?",
+          "I think so.",
+          "Wait... let me check.",
+          "Really? Tell me more."
+        ]
+      }
+    },
+    {
+      "id": "EXTRA_SPACE",
+      "category": "style",
+      "severity": "hint",
+      "description": "More than one space between two words.",
+      "pattern": "(?<=\\S)[ \\t]{2,}(?=\\S)",
+      "message": "Use a single space between words.",
+      "replace": " ",
+      "examples": {
+        "positive": [
+          "This  has a double space.",
+          "One  two  three."
+        ],
+        "negative": [
+          "This has a single space.",
+          "    indented code line",
+          "Tabbed\tline here."
+        ]
+      }
+    },
+    {
+      "id": "ARTICLE_AN",
+      "category": "grammar",
+      "severity": "error",
+      "description": "a/an chosen from the sound of the next word.",
+      "handler": "article_an",
+      "examples": {
+        "positive": [
+          "I saw a apple on the table.",
+          "She adopted an dog.",
+          "We waited a hour.",
+          "It was an unique opportunity."
+        ],
+        "negative": [
+          "I saw an apple on the table.",
+          "She adopted a dog.",
+          "We waited an hour.",
+          "It was a unique opportunity.",
+          "He is an honest man.",
+          "A user logged in.",
+          "It was a one-time event.",
+          "The FBI and a NASA engineer met."
+        ]
+      }
+    },
+    {
+      "id": "ARTICLE_PLURAL",
+      "category": "grammar",
+      "severity": "error",
+      "description": "The article a/an with a plural noun.",
+      "handler": "article_plural",
+      "examples": {
+        "positive": [
+          "I saw a dogs in the park.",
+          "She bought a apples yesterday."
+        ],
+        "negative": [
+          "I saw a dog in the park.",
+          "She bought some apples.",
+          "It was a series of tests.",
+          "I need a graphics card.",
+          "That is a lot of people.",
+          "It was a means to an end.",
+          "She drives a bus.",
+          "He has a physics degree."
+        ]
+      }
+    },
+    {
+      "id": "PLURAL_POSSESSIVE_S",
+      "category": "grammar",
+      "severity": "error",
+      "description": "A plural noun taking 's instead of a bare apostrophe.",
+      "handler": "plural_possessive_s",
+      "examples": {
+        "positive": [
+          "The dogs's bowls were empty.",
+          "All the students's grades improved."
+        ],
+        "negative": [
+          "The dogs' bowls were empty.",
+          "The dog's bowl was empty.",
+          "The class's teacher arrived.",
+          "James's car is new.",
+          "The students' grades improved."
+        ]
+      }
+    },
+    {
+      "id": "PLURAL_POSSESSIVE_VERB",
+      "category": "grammar",
+      "severity": "error",
+      "description": "A possessive plural where a plain plural subject is needed.",
+      "handler": "plural_possessive_verb",
+      "examples": {
+        "positive": [
+          "The dog's are in the yard.",
+          "My friend's have arrived."
+        ],
+        "negative": [
+          "The dogs are in the yard.",
+          "The dog's tail wagged.",
+          "My friend's car is red.",
+          "John's are the best."
+        ]
+      }
+    },
+    {
+      "id": "QUOTE_STYLE",
+      "category": "punctuation",
+      "severity": "hint",
+      "scope": "document",
+      "description": "Straight and curly apostrophes mixed in one document.",
+      "handler": "quote_style",
+      "examples": {
+        "positive": [
+          "It’s fine, it’s good, he said it's okay.",
+          "She said it’s hard, but it’s worth it and it's doable."
+        ],
+        "negative": [
+          "It's fine, it's good.",
+          "It’s fine, it’s good.",
+          "It is fine."
+        ]
+      }
+    }
+  ]
+}
